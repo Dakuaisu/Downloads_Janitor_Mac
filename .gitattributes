@@ -1,0 +1,12 @@
+# These are macOS shell scripts authored on Windows.
+#
+# If they are ever checked out with CRLF endings, the kernel reads the shebang
+# as "/bin/zsh\r" and every one of them dies with "bad interpreter". Pin them
+# to LF so it cannot happen on a machine with core.autocrlf turned on.
+
+*.zsh       text eol=lf
+*.command   text eol=lf
+*.txt       text eol=lf
+.gitattributes text eol=lf
+
+*.zip       binary
