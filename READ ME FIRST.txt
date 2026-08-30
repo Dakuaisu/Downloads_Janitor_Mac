@@ -1,0 +1,162 @@
+TIDY MY DOWNLOADS  (for Mac)
+============================
+
+Your Downloads folder, sorted into tidy folders. Takes about a minute.
+
+
+WHAT IT DOES
+------------
+
+It sorts the files sitting loose in your Downloads folder into folders
+like Photos, Documents, Spreadsheets and Artwork, each split up by month.
+
+It also gives you a list of old files you have not touched in months,
+in case you want to clear some space.
+
+
+WHAT IT WILL NEVER DO
+---------------------
+
+  *  It never deletes anything. Not one file, not ever.
+     The old-files list is only a list. You decide what to do with it.
+
+  *  It never touches anything newer than the age you pick. It asks
+     you first, and suggests 30 days. Whatever you downloaded more
+     recently than that stays exactly where you left it.
+
+  *  It never moves your folders. Things like an app, a Logic project
+     or a rich text document look like folders underneath, but the
+     Finder shows them to you as one item, so they are treated as one
+     item. Real folders are left alone.
+
+  *  It never moves a photo, music or video library.
+
+  *  It never moves anything out of Downloads. Everything stays inside,
+     just tidier.
+
+
+HOW TO START
+------------
+
+  1. Double-click the zip file you received. macOS unpacks it into a
+     folder next to it.
+
+  2. Open the unpacked folder and RIGHT-CLICK on:
+
+         Tidy My Downloads
+
+     and choose Open, then click Open again in the box that appears.
+
+     Use right-click Open the first time, not a double-click. macOS
+     blocks anything downloaded from the internet unless you open it
+     this way once. After that, double-clicking works normally.
+
+  3. The first time it runs, macOS may ask whether Terminal can look
+     inside your Downloads folder. Say yes. Without it the tool
+     genuinely cannot see your files, and it will tell you so rather
+     than pretend there is nothing to do.
+
+  4. It asks how old something has to be before it gets tidied away.
+     Press Return to accept 30 days, or type any number you like.
+     Anything newer than your answer is never touched.
+
+  5. It then shows you exactly what it would do with that answer, and
+     asks before it does anything. If it looks like too much or too
+     little, say no and it offers you another go with a different
+     number of days. Nothing moves until you say yes.
+
+
+IF NOTHING HAPPENS WHEN YOU OPEN IT
+-----------------------------------
+
+Very occasionally macOS strips the "this file may be run" mark while
+unpacking. If double-clicking does nothing at all, open Terminal
+(press Command-Space, type Terminal, press Return), type this, then
+drag the unpacked folder onto the window and press Return:
+
+    chmod +x
+
+That is, type "chmod +x " including the trailing space, drag the
+folder in, and add "/*.command" before pressing Return. You only ever
+need to do this once.
+
+
+IF YOU CHANGE YOUR MIND
+-----------------------
+
+Double-click:
+
+    Put Everything Back
+
+Every file returns to exactly where it came from. This works even if
+you have already restarted your Mac.
+
+
+IF YOU CANNOT FIND A FILE
+-------------------------
+
+Everything is sorted by month. If you do not remember the month, open
+the folder you think it is in and double-click:
+
+    _All Photos        (or _All Documents, _All Music & Audio, ...)
+
+That is a Smart Folder. It shows everything in that folder in one flat
+list, all the months together, and you can sort it by name, date or
+size. It keeps itself up to date, so it is always correct.
+
+Every file that was moved also gets a blue Finder tag called "Tidied".
+Click that tag in the Finder sidebar to see everything the tool has
+ever moved, in one list. Files you had already tagged yourself are
+left alone.
+
+You can also open your Downloads folder and look for:
+
+    Where are my files.html
+
+Double-click it. It lists every file that moved and where it went, with
+a search box you can type into. Or just press Command-Space and type
+the file name - Spotlight finds moved files fine.
+
+
+TO STOP THE WEEKLY TIDY-UP
+--------------------------
+
+Double-click:
+
+    Remove Downloads Janitor
+
+That stops the automatic weekly run and removes the Finder right-click
+shortcut. It does not move any of your files.
+
+
+QUESTIONS
+---------
+
+"Will it mess up my work files?"
+    It only moves files that have been sitting in Downloads untouched
+    for longer than the age you chose, and it never leaves your
+    Downloads folder. Contracts, invoices and spreadsheets are never
+    listed as clutter.
+
+"Can I change my mind about the number of days later?"
+    Yes. Run Tidy My Downloads again and give a different answer. If
+    you turned on the weekly tidy-up, it is updated to the new answer
+    at the same time.
+
+"Do I need to be an administrator?"
+    No. It installs nothing and changes no system settings. Everything
+    it writes goes in your own Library folder.
+
+"I use iCloud Drive with Optimise Mac Storage."
+    Fine. The tool never opens or reads the inside of a file, so
+    nothing gets pulled back down from the cloud.
+
+"The Smart Folders are empty."
+    That means Spotlight is not indexing your Downloads folder. Check
+    System Settings > Siri & Spotlight > Spotlight Privacy and make
+    sure Downloads is not in the list. The files are still exactly
+    where the report says they are.
+
+"It says the Quick Action does not appear."
+    Log out and back in once. macOS only rescans the Services menu
+    at login.
