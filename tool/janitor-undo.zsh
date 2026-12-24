@@ -241,7 +241,7 @@ done
 # folder that was already in Downloads.
 
 if [[ -n $DOWNROOT && -d $DOWNROOT ]]; then
-    typeset cdir k low
+    typeset cdir k low mine
     typeset -i onlyours
     for cdir in "$DOWNROOT"/*(/DN); do
         [[ ${MANAGED[(Ie)${cdir:t}]} -gt 0 ]] || continue
@@ -250,9 +250,10 @@ if [[ -n $DOWNROOT && -d $DOWNROOT ]]; then
         (( ${#kids} )) || continue
 
         onlyours=1
+        jan_lower_r "_All ${cdir:t}.savedSearch"; mine=$REPLY
         for k in "${kids[@]}"; do
             jan_lower_r "${k:t}"; low=$REPLY
-            if [[ $low != "$JAN_NOTE_NAME" && $low != *.savedsearch && $low != '_all '* ]]; then
+            if [[ $low != "$JAN_NOTE_NAME" && $low != "$mine" ]]; then
                 onlyours=0
                 break
             fi
