@@ -401,6 +401,11 @@ if ask 'Tidy up automatically once a week?'; then
         say '   Your Downloads folder is still tidied - just run this'
         say '   again whenever you want a clear-out.'
     fi
+elif [[ -f $JAN_AGENT_PLIST ]]; then
+    say ''
+    say '   The weekly tidy-up from an earlier setup is still on, with the' "$C_YEL"
+    say '   number of days you chose back then.' "$C_YEL"
+    say '   To stop it, double-click "Remove Downloads Janitor".'
 else
     say ''
     say '   Fine - no automatic tidying.' "$C_CYN"
