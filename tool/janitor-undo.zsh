@@ -33,6 +33,10 @@ source "$HERE/janitor-categories.zsh" || exit 2
 typeset LOGDIR='' JOURNAL=''
 while (( $# )); do
     case $1 in
+        --log-dir|--journal)
+            if (( $# < 2 )); then print -u2 "Missing value for $1"; exit 2; fi ;;
+    esac
+    case $1 in
         --log-dir) LOGDIR=${2:-}; shift 2 ;;
         --journal) JOURNAL=${2:-}; shift 2 ;;
         --quiet)   JAN_QUIET=1; shift ;;
