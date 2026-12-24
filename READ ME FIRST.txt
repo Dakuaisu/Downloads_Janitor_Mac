@@ -41,15 +41,24 @@ HOW TO START
   1. Double-click the zip file you received. macOS unpacks it into a
      folder next to it.
 
-  2. Open the unpacked folder and RIGHT-CLICK on:
+  2. Open the unpacked folder and start:
 
          Tidy My Downloads
 
-     and choose Open, then click Open again in the box that appears.
+     macOS blocks anything downloaded from the internet until you allow
+     it once. How you do that depends on your version of macOS:
 
-     Use right-click Open the first time, not a double-click. macOS
-     blocks anything downloaded from the internet unless you open it
-     this way once. After that, double-clicking works normally.
+       macOS 15 (Sequoia) and later
+         Double-click it. When macOS says it was not opened, click Done,
+         not Move to Trash. Then open System Settings >
+         Privacy & Security, scroll down to the message about "Tidy My
+         Downloads" and click Open Anyway.
+
+       macOS 14 (Sonoma) and earlier
+         RIGHT-CLICK it and choose Open, then click Open again in the
+         box that appears. Don't double-click it the first time.
+
+     After that, double-clicking works normally.
 
   3. The first time it runs, macOS may ask whether Terminal can look
      inside your Downloads folder. Say yes. Without it the tool
