@@ -135,8 +135,9 @@ jan_esc_r() {
 }
 jan_unesc_r() {
     local s=$1
-    s=${s//%09/$'\t'}; s=${s//%0A/$'\n'}; s=${s//%0D/$'\r'}
-    REPLY=${s//%25/%}
+    # Unescaped, a leading % would mean "only at the end of the string".
+    s=${s//\%09/$'\t'}; s=${s//\%0A/$'\n'}; s=${s//\%0D/$'\r'}
+    REPLY=${s//\%25/%}
 }
 
 # ------------------------------------------------------------------ timestamps
