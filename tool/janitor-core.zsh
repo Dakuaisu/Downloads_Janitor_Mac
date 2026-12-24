@@ -58,6 +58,11 @@ typeset -i GRACE=30 STALE=90 APPLY=0 NOTIFY=0 DELAYMAX=0 DOTAG=1
 
 while (( $# )); do
     case $1 in
+        --path|--grace-days|--stale-days|--log-dir|--random-delay)
+            # With one argument left, shift 2 fails and this loop would never end.
+            if (( $# < 2 )); then print -u2 "Missing value for $1"; exit 2; fi ;;
+    esac
+    case $1 in
         --path)         TARGET=${2:-}; shift 2 ;;
         --grace-days)   GRACE=${2:-30}; shift 2 ;;
         --stale-days)   STALE=${2:-90}; shift 2 ;;
