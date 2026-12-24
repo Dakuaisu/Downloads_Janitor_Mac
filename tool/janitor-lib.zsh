@@ -246,6 +246,7 @@ jan_never_move_r() {              # $1 = full path, $2 = leaf name
         fi
     fi
 
+    REPLY=''                      # jan_ext_r left the extension in here
     return 0
 }
 
