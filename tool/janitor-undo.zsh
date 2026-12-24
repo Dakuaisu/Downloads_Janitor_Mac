@@ -103,14 +103,14 @@ fi
 
 # ------------------------------------------------------------ read the journal
 
-typeset -a LINES
+typeset -a MOVES                  # not LINES, which zsh keeps for the terminal height
 typeset line
 while IFS= read -r line; do
     [[ -z $line || $line == '#'* ]] && continue
-    LINES+=( "$line" )
+    MOVES+=( "$line" )
 done < "$JOURNAL"
 
-if (( ${#LINES} == 0 )); then
+if (( ${#MOVES} == 0 )); then
     jan_say ''
     jan_say '  The last tidy-up did not move anything, so there is nothing to put back.' "$C_YEL"
     jan_say ''
@@ -132,7 +132,7 @@ jan_say '  ---------------------------------------------------------'
 jan_say '   PUT EVERYTHING BACK'
 jan_say '  ---------------------------------------------------------'
 jan_say ''
-jan_say "   Undoing ${#LINES} move(s) from the last tidy-up."
+jan_say "   Undoing ${#MOVES} move(s) from the last tidy-up."
 jan_say ''
 
 # ------------------------------------------------------ our own undo journal
@@ -154,8 +154,8 @@ typeset origin current target base ext leaf dir
 typeset -i i n
 
 # Backwards, so that anything moved twice lands where it started.
-for (( i = ${#LINES}; i >= 1; i-- )); do
-    line=${LINES[i]}
+for (( i = ${#MOVES}; i >= 1; i-- )); do
+    line=${MOVES[i]}
     [[ $line == *$'\t'* ]] || continue
 
     jan_unesc_r "${line%%$'\t'*}"; origin=$REPLY
